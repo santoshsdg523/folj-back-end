@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model user {
+  Id          String    @id @db.VarChar(20)
+  PhoneNumber String    @db.VarChar(12)
+  Password    String?   @db.VarChar(50)
+  EMail       String?   @db.VarChar(50)
+  createdAt   DateTime? @default(now()) @db.DateTime(0)
+  updatedAt   DateTime? @default(now()) @db.DateTime(0)
+}
+
+model UserDetails {
+  Id          String    @id @db.VarChar(20)
+  PhoneNumber String    @db.VarChar(12)
+  EMail       String?   @db.VarChar(50)
+  FirstName       String?   @db.VarChar(20)
+  LastName       String?   @db.VarChar(20)
+  State       String?   @db.VarChar(20)
+  City       String?   @db.VarChar(20)
+  PinCode       String?   @db.VarChar(20)
+  Address       String?   @db.VarChar(200)
+  Role       String?   @db.VarChar(20)
+  createdAt   DateTime? @default(now()) @db.DateTime(0)
+  updatedAt   DateTime? @default(now()) @db.DateTime(0)
+}
